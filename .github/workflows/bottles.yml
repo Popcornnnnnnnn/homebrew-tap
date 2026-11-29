@@ -1,0 +1,116 @@
+name: Build & Publish Bottles
+
+on:
+  workflow_dispatch:
+    inputs:
+      formula:
+        description: Formula to bottle (or all)
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - feishu-grab
+          - linkget
+          - wechat-mcp
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash -xeuo pipefail {0}
+
+jobs:
+  build-bottles:
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        formula: ${{ fromJSON(inputs.formula == 'all' && '["feishu-grab","linkget","wechat-mcp"]' || format('["{0}"]', inputs.formula)) }}
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@61b401267256bb9c047d6d1481b176d5772a0ba7 # 2026.11.23.1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install and test formula for bottling
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          formula="${{ matrix.formula }}"
+          brew install --build-bottle --verbose "Popcornnnnnnnn/tap/${formula}"
+          brew test --verbose "Popcornnnnnnnn/tap/${formula}"
+          out_dir="${{ runner.temp }}/bottles-out"
+          mkdir -p "$out_dir"
+          cd "$out_dir"
+          brew bottle --json --root-url="https://ghcr.io/v2/popcornnnnnnnn/tap" "Popcornnnnnnnn/tap/${formula}"
+          ls -la "$out_dir"
+
+      - name: Upload bottle artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bottles-${{ matrix.formula }}
+          path: ${{ runner.temp }}/bottles-out/*.bottle.*
+          if-no-files-found: error
+
+  upload-bottles:
+    needs: build-bottles
+    if: always() && (needs.build-bottles.result == 'success' || needs.build-bottles.result == 'failure')
+    runs-on: macos-15
+    permissions:
+      contents: write
+      packages: write
+      pull-requests: write
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@61b401267256bb9c047d6d1481b176d5772a0ba7 # 2026.11.23.1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up git
+        uses: Homebrew/actions/git-user-config@61b401267256bb9c047d6d1481b176d5772a0ba7 # 2026.11.23.1
+
+      - name: Download bottle artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: bottles-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/bottles
+
+      - name: Upload bottles to GHCR and update formulae
+        env:
+          HOMEBREW_GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOMEBREW_GITHUB_PACKAGES_USER: ${{ github.repository_owner }}
+        run: |
+          bottles_dir="${{ runner.temp }}/bottles"
+          shopt -s nullglob
+          json_files=("$bottles_dir"/*.bottle.json)
+          if [[ ${#json_files[@]} -eq 0 ]]; then
+            echo "No bottle JSON artifacts were produced."
+            exit 1
+          fi
+          cd "$bottles_dir"
+          brew pr-upload --no-commit --debug --root-url="https://ghcr.io/v2/popcornnnnnnnn/tap"
+
+      - name: Open bottle update PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          if [[ -z "$(git status --porcelain Formula/)" ]]; then
+            echo "No formula changes produced by brew pr-upload."
+            exit 0
+          fi
+          branch="bottles/update-${{ github.run_id }}"
+          git checkout -b "$branch"
+          git add Formula/
+          git commit -m "chore(bottles): add GHCR bottles (run ${{ github.run_id }})"
+          git push origin "$branch"
+          gh pr create \
+            --base main \
+            --head "$branch" \
+            --title "chore(bottles): add GHCR bottles" \
+            --body "Automated bottle metadata generated from GitHub Actions run ${{ github.run_id }}. Verify GHCR package visibility is public before merging."

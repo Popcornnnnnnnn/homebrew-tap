@@ -2,7 +2,6 @@ class Linkget < Formula
   desc "Save post photos, videos, audio, and articles to macOS Photos or a folder"
   homepage "https://github.com/Popcornnnnnnnn/linkget"
   url "https://github.com/Popcornnnnnnnn/linkget/releases/download/v0.4.0/linkget-0.4.0.tar.gz"
-  version "0.4.0"
   sha256 "6431788d03d5488f9f65ad08f24902a0fbc94f456bbe46d38addaa7b86cad1e5"
   license "MIT"
 
