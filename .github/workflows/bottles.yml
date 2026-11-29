@@ -109,8 +109,10 @@ jobs:
           git add Formula/
           git commit -m "chore(bottles): add GHCR bottles (run ${{ github.run_id }})"
           git push origin "$branch"
-          gh pr create \
+          if ! gh pr create \
             --base main \
             --head "$branch" \
             --title "chore(bottles): add GHCR bottles" \
-            --body "Automated bottle metadata generated from GitHub Actions run ${{ github.run_id }}. Verify GHCR package visibility is public before merging."
+            --body "Automated bottle metadata generated from GitHub Actions run ${{ github.run_id }}. Verify GHCR package visibility is public before merging."; then
+            echo "::notice::Bottles were uploaded and pushed to branch ${branch}, but Actions is not permitted to open PRs automatically. Open a PR at https://github.com/Popcornnnnnnnn/homebrew-tap/pull/new/${branch}"
+          fi
