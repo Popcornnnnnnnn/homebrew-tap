@@ -5,6 +5,13 @@ class FeishuGrab < Formula
   sha256 "664abb285aa145fcb3866f604f8f0b9c04b2b76f888cbbae358380373d7ac407"
   license "ISC"
 
+  bottle do
+    root_url "https://ghcr.io/v2/popcornnnnnnnn/tap"
+    rebuild 1
+    manifest_sha256 "4dc680f2fdeb322af58c337bb364cdc682ad89984c861aad93ef507fdbb12caf"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "fbd7140e986c91d5904b5adf3b1e4a4e497183b9540ad9e0602ee012ff2accd9"
+  end
+
   depends_on :macos
   depends_on "node"
 
