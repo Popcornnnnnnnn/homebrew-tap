@@ -1,6 +1,6 @@
 cask "wordtail" do
-  version "1.0.0"
-  sha256 "3c9fb4ab2dd8dbef6a10e7d72433962a791620b26af4563cf3b14c2bf7a1ec23"
+  version "1.0.1"
+  sha256 "7e25ea0138fef2d98ebb0d86218b2c46080978b058a838af61f5d96048e838de"
 
   url "https://github.com/Popcornnnnnnnn/word-tail/releases/download/v#{version}/WordTail-v#{version}-macOS.zip"
   name "WordTail"
