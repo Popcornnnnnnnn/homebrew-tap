@@ -1,16 +1,10 @@
 class Linkget < Formula
   desc "Save post photos, videos, audio, and articles to macOS Photos or a folder"
   homepage "https://github.com/Popcornnnnnnnn/linkget"
-  url "https://github.com/Popcornnnnnnnn/linkget/releases/download/v0.4.0/linkget-0.4.0.tar.gz"
-  sha256 "6431788d03d5488f9f65ad08f24902a0fbc94f456bbe46d38addaa7b86cad1e5"
+  url "https://github.com/Popcornnnnnnnn/linkget/releases/download/v0.4.1/linkget-0.4.1.tar.gz"
+  version "0.4.1"
+  sha256 "b77662e7141b13ed82044e97c2003a894542fabc7171fbc88859329996341718"
   license "MIT"
-
-  bottle do
-    root_url "https://ghcr.io/v2/popcornnnnnnnn/tap"
-    rebuild 1
-    manifest_sha256 "a89ed749272b4fa614c0b5dc00a6b2591ac39b99e6de35d69bc68ac593b14ded"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "665100970983217450808fec73c96feb6ea5cec505eb588eb8b7cf5863821f58"
-  end
 
   depends_on "deno"
   depends_on "ffmpeg"
@@ -38,7 +32,7 @@ class Linkget < Formula
   end
 
   test do
-    assert_match "0.4.0", shell_output("#{bin}/linkget --version")
+    assert_match "0.4.1", shell_output("#{bin}/linkget --version")
     assert_match "upgrade", shell_output("#{bin}/linkget upgrade --help")
     assert_match "Instagram", shell_output("#{bin}/linkget sites")
     assert_match "--folder [FOLDER]", shell_output("#{bin}/linkget help")
