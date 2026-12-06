@@ -1,16 +1,9 @@
 class WechatMcp < Formula
   desc "Unified macOS WeChat MCP server, SQLCipher 4 decryptor, and history service"
   homepage "https://github.com/Popcornnnnnnnn/wechat-mcp"
-  url "https://github.com/Popcornnnnnnnn/wechat-mcp/releases/download/v0.1.3/wechat_mcp-0.1.3.tar.gz"
-  sha256 "81a6657bf23cae42a6a475ec14fd50aa41e13863733da4cf4c5592033f55ea92"
+  url "https://github.com/Popcornnnnnnnn/wechat-mcp/releases/download/v0.2.0/wechat_mcp-0.2.0.tar.gz"
+  sha256 "f9446a6b89a3aa4a70d018d10688fb49df232db3d2981fa13b6ad35d4922f1aa"
   license "GPL-3.0-or-later"
-
-  bottle do
-    root_url "https://ghcr.io/v2/popcornnnnnnnn/tap"
-    rebuild 1
-    manifest_sha256 "f9186c3d6b3a1ff7d67c74eff4c8e73defc1704bc6623d72614f0cb8021e7778"
-    sha256 arm64_sequoia: "b63fa0de3e93d5d3a6100b55d24bad1679edfb6eae1b015b5b9ab07be146d2e2"
-  end
 
   depends_on :macos
   depends_on "python@3.12"
@@ -37,7 +30,7 @@ class WechatMcp < Formula
   end
 
   test do
-    assert_match "0.1.3", shell_output("#{bin}/wechat-mcp --version")
+    assert_match "0.2.0", shell_output("#{bin}/wechat-mcp --version")
     assert_match "upgrade", shell_output("#{bin}/wechat-mcp --help")
   end
 end
