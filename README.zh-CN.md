@@ -7,6 +7,17 @@
 - **应用（Casks）：** [Port Tools](https://github.com/Popcornnnnnnnn/port-tools)（`port-tools`）、[WordTail](https://github.com/Popcornnnnnnnn/word-tail)（`wordtail`）
 - **CLI / MCP 工具（Formulae）：** [linkget](https://github.com/Popcornnnnnnnn/linkget)、[feishu-grab](https://github.com/Popcornnnnnnnn/feishu-doc-grabber)、[wechat-mcp](https://github.com/Popcornnnnnnnn/wechat-mcp)
 
+## 让 AI Agent 帮你安装
+
+直接把下面这段话发给 **Claude Code、Codex、Cursor 或任意编程 Agent**，让它帮你信任 Tap、按需安装软件并完成后续权限/MCP 配置：
+
+```text
+查看 https://github.com/Popcornnnnnnnn/homebrew-tap，先问我想安装哪些软件（`port-tools`、`wordtail`、`linkget`、`feishu-grab`、`wechat-mcp`），信任 Popcornnnnnnnn/tap 并通过 Homebrew 安装我选中的项目，最后按各仓库说明完成检查验证。
+```
+
+<details>
+<summary><strong>手动 Homebrew 命令（安装、更新与卸载）</strong></summary>
+
 ## 安装
 
 在 Homebrew 7.0+ 中，首次安装新的 Formula 或 Cask 前需先信任此第三方 Tap（或在提示时信任单个软件）：
@@ -77,6 +88,8 @@ brew uninstall linkget feishu-grab wechat-mcp
 ```
 
 关于 `linkget`：已下载文件、照片图库中的项目与本地账号数据都会保留。照片原件可能仍被图库引用，请勿仅为了卸载而直接删除它们。详见 [数据保留与卸载说明](https://github.com/Popcornnnnnnnn/linkget/blob/main/docs/INSTALL.md)。
+
+</details>
 
 
 <!-- workspace-maintenance:start -->

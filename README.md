@@ -7,6 +7,17 @@ Personal installation source for macOS apps and CLI/MCP tools:
 - **Apps (Casks):** [Port Tools](https://github.com/Popcornnnnnnnn/port-tools) (`port-tools`), [WordTail](https://github.com/Popcornnnnnnnn/word-tail) (`wordtail`)
 - **CLI / MCP tools (Formulae):** [linkget](https://github.com/Popcornnnnnnnn/linkget), [feishu-grab](https://github.com/Popcornnnnnnnn/feishu-doc-grabber), [wechat-mcp](https://github.com/Popcornnnnnnnn/wechat-mcp)
 
+## Install with your AI agent
+
+Let **Claude Code, Codex, Cursor, or any coding agent** trust this tap, install whichever apps/tools you pick, and handle any post-install permissions or MCP wiring:
+
+```text
+Inspect https://github.com/Popcornnnnnnnn/homebrew-tap, ask me which packages I want (`port-tools`, `wordtail`, `linkget`, `feishu-grab`, `wechat-mcp`), trust Popcornnnnnnnn/tap, install my selections via Homebrew, and run each tool's setup/doctor check.
+```
+
+<details>
+<summary><strong>Manual Homebrew commands (install, update &amp; remove)</strong></summary>
+
 ## Install
 
 On Homebrew 7.0+, trust this third-party tap once before installing new formulae or casks (or trust individual packages when prompted):
@@ -77,6 +88,8 @@ brew uninstall linkget feishu-grab wechat-mcp
 ```
 
 For `linkget`: downloads, Photos items and local account data are retained. Photos originals may be referenced by your library; do not delete them just to uninstall. See [data retention and removal](https://github.com/Popcornnnnnnnn/linkget/blob/main/docs/INSTALL.md).
+
+</details>
 
 
 <!-- workspace-maintenance:start -->
