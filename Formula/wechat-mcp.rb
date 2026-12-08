@@ -1,18 +1,9 @@
 class WechatMcp < Formula
   desc "Unified macOS WeChat MCP server, SQLCipher 4 decryptor, and history service"
   homepage "https://github.com/Popcornnnnnnnn/wechat-mcp"
-  url "https://github.com/Popcornnnnnnnn/wechat-mcp/releases/download/v0.3.0/popcornnn_wechat_mcp-0.3.0.tar.gz"
-  sha256 "1fc4168b5afe2669f18bfabac360bc47e5b76fe5d7347111f95d7c8bce3df626"
+  url "https://github.com/Popcornnnnnnnn/wechat-mcp/releases/download/v0.4.0/popcornnn_wechat_mcp-0.4.0.tar.gz"
+  sha256 "c1175d5226d10d6b253b663b3e201ffb3d02c0ee52d67e783c7ce5e9e710f18f"
   license "GPL-3.0-or-later"
-
-  bottle do
-    root_url "https://ghcr.io/v2/popcornnnnnnnn/tap"
-    rebuild 1
-    manifest_sha256 "4479a6b456c67793d4800d653f28b0d3857b0351aa36635edc85b2d4ccba4de1"
-    sha256 arm64_sequoia: "058e19eee22207711256d5148c76fdbb4a61820fe35a470532dd6037a339d5b0"
-  end
-
-
 
   depends_on :macos
   depends_on "python@3.12"
@@ -43,8 +34,8 @@ class WechatMcp < Formula
   end
 
   test do
-    assert_match "0.3.0", shell_output("#{bin}/wechat-mcp --version")
-    assert_match "0.3.0", shell_output("#{bin}/popcornnn-wechat-mcp --version")
+    assert_match "0.4.0", shell_output("#{bin}/wechat-mcp --version")
+    assert_match "0.4.0", shell_output("#{bin}/popcornnn-wechat-mcp --version")
     assert_match "send-queue", shell_output("#{bin}/wechat-mcp --help")
     assert_match "--chats", shell_output("#{bin}/wechat-mcp index --help")
     assert_match "ok", shell_output("#{libexec}/venv/bin/python -c 'import pilk; print(\"ok\")'")
