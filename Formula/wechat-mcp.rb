@@ -5,6 +5,13 @@ class WechatMcp < Formula
   sha256 "c1175d5226d10d6b253b663b3e201ffb3d02c0ee52d67e783c7ce5e9e710f18f"
   license "GPL-3.0-or-later"
 
+  bottle do
+    root_url "https://ghcr.io/v2/popcornnnnnnnn/tap"
+    rebuild 1
+    manifest_sha256 "cca99d93d2c794e060cac50ef99c8d5e9f28e86f90058cf9eed99c41ca9b7578"
+    sha256 arm64_sequoia: "fde07cb4e4a19fb7e7fe2389693d5996a18ac09226b40a3d9f43f27d1c63aba3"
+  end
+
   depends_on :macos
   depends_on "python@3.12"
 
