@@ -1,6 +1,6 @@
 cask "port-tools" do
-  version "1.0.7"
-  sha256 "1ffb55d27602a5d534c47a548f68c822d72be8429d3547eb0c4b780a7862d2e2"
+  version "1.0.8"
+  sha256 "69137f4920f1312989ffd8d0c5a5caf6d544617def7917e7ffa5285eebf33e09"
 
   url "https://github.com/Popcornnnnnnnn/port-tools/releases/download/v#{version}/Port-Tools-#{version}.dmg"
   name "Port Tools"
