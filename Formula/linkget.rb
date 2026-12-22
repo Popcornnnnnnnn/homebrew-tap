@@ -6,6 +6,12 @@ class Linkget < Formula
   sha256 "201c45e2e03e74f34ad473840bc1f08b0c06a264c1341c0ae0141d31e772379a"
   license "MIT"
 
+  bottle do
+    root_url "https://ghcr.io/v2/popcornnnnnnnn/tap"
+    manifest_sha256 "c4bd2ef968c235bb6a40b1fd2acdc9219eb7ac98778611656840f3716139425c"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b7347e7eb57bc3653af6c81725d9f80150462bbee0abe3021843390085916994"
+  end
+
   depends_on "cryptography"
   depends_on "deno"
   depends_on "exiftool"
