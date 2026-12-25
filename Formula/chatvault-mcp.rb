@@ -1,5 +1,5 @@
 class ChatvaultMcp < Formula
-  desc "Local-first Weixin 4.x MCP server, SQLCipher 4 decryptor, and history service"
+  desc "On-device Desktop Chat 4.x MCP server with SQLCipher 4 decryption"
   homepage "https://github.com/Popcornnnnnnnn/chatvault-mcp"
   url "https://github.com/Popcornnnnnnnn/chatvault-mcp/releases/download/v0.8.0/popcornnn_chatvault_mcp-0.8.0.tar.gz"
   sha256 "d8fd1fdaf60c70ed517988bff37f575950bcfaa6ee315149cc18869e90c3c306"
@@ -20,7 +20,7 @@ class ChatvaultMcp < Formula
   def caveats
     <<~EOS
       Grant Full Disk Access to your terminal or IDE in System Settings > Privacy & Security.
-      For Weixin 4.1/4.2 LLDB key extraction, run once:
+      For Desktop Chat 4.1/4.2 LLDB key extraction, run once:
         sudo DevToolsSecurity -enable
         sudo dscl . append /Groups/_developer GroupMembership "$(whoami)"
 
