@@ -1,8 +1,8 @@
 class ChatvaultMcp < Formula
   desc "On-device Desktop Chat 4.x MCP server with SQLCipher 4 decryption"
   homepage "https://github.com/Popcornnnnnnnn/chatvault-mcp"
-  url "https://github.com/Popcornnnnnnnn/chatvault-mcp/releases/download/v0.8.0/popcornnn_chatvault_mcp-0.8.0.tar.gz"
-  sha256 "d8fd1fdaf60c70ed517988bff37f575950bcfaa6ee315149cc18869e90c3c306"
+  url "https://github.com/Popcornnnnnnnn/chatvault-mcp/releases/download/v0.8.1/popcornnn_chatvault_mcp-0.8.1.tar.gz"
+  sha256 "1172c141592a003a4389780f454f38258152ca62ca7ca198c7addae20593267e"
   license "GPL-3.0-or-later"
 
   depends_on :macos
@@ -34,8 +34,8 @@ class ChatvaultMcp < Formula
   end
 
   test do
-    assert_match "0.8.0", shell_output("#{bin}/chatvault-mcp --version")
-    assert_match "0.8.0", shell_output("#{bin}/popcornnn-chatvault-mcp --version")
+    assert_match "0.8.1", shell_output("#{bin}/chatvault-mcp --version")
+    assert_match "0.8.1", shell_output("#{bin}/popcornnn-chatvault-mcp --version")
     assert_match "daemon", shell_output("#{bin}/chatvault-mcp --help")
     assert_match "open-loops", shell_output("#{bin}/chatvault-mcp --help")
     assert_match "send-queue", shell_output("#{bin}/chatvault-mcp --help")
