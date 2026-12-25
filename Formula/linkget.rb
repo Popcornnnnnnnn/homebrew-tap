@@ -1,16 +1,10 @@
 class Linkget < Formula
   desc "Save post photos, videos, audio, and articles to macOS Photos or a folder"
   homepage "https://github.com/Popcornnnnnnnn/linkget"
-  url "https://github.com/Popcornnnnnnnn/linkget/releases/download/v0.5.1/linkget-0.5.1.tar.gz"
-  version "0.5.1"
-  sha256 "201c45e2e03e74f34ad473840bc1f08b0c06a264c1341c0ae0141d31e772379a"
+  url "https://github.com/Popcornnnnnnnn/linkget/releases/download/v0.5.2/linkget-0.5.2.tar.gz"
+  version "0.5.2"
+  sha256 "b73f36185f23bba2a63dad1937dbd56c533e1049b8bd8092a06cc4ab2402e997"
   license "MIT"
-
-  bottle do
-    root_url "https://ghcr.io/v2/popcornnnnnnnn/tap"
-    manifest_sha256 "c4bd2ef968c235bb6a40b1fd2acdc9219eb7ac98778611656840f3716139425c"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b7347e7eb57bc3653af6c81725d9f80150462bbee0abe3021843390085916994"
-  end
 
   depends_on "cryptography"
   depends_on "deno"
@@ -23,12 +17,12 @@ class Linkget < Formula
 
   resource "linkget-pan" do
     on_arm do
-      url "https://github.com/Popcornnnnnnnn/linkget/releases/download/v0.5.1/linkget-pan-darwin-arm64.tar.gz"
-      sha256 "730edfb3137f236d24f38f7bfa7a23a64dad7c4c635dca163ffba4f437cff255"
+      url "https://github.com/Popcornnnnnnnn/linkget/releases/download/v0.5.2/linkget-pan-darwin-arm64.tar.gz"
+      sha256 "c8f9004c83058b293de21c2bd379869f07b39b0df06f535261f4603978ef06d4"
     end
     on_intel do
-      url "https://github.com/Popcornnnnnnnn/linkget/releases/download/v0.5.1/linkget-pan-darwin-amd64.tar.gz"
-      sha256 "283be9f8fb026ae954ebd424c4ea973ed52e282697cb5638ebe27811e1d8fd8f"
+      url "https://github.com/Popcornnnnnnnn/linkget/releases/download/v0.5.2/linkget-pan-darwin-amd64.tar.gz"
+      sha256 "fc39f36b765acf444bee5ba8d99dfe4be6bc4766995ff8258096eaa3e2265d56"
     end
   end
 
@@ -52,7 +46,7 @@ class Linkget < Formula
   end
 
   test do
-    assert_match "0.5.1", shell_output("#{bin}/linkget --version")
+    assert_match "0.5.2", shell_output("#{bin}/linkget --version")
     assert_match "release", shell_output("#{bin}/linkget install-menubar --dest #{testpath}/apps --dry-run --json")
     system formula_opt_bin("python@3.14")/"python3.14", "-c", "import cryptography"
     assert_match "upgrade", shell_output("#{bin}/linkget upgrade --help")
