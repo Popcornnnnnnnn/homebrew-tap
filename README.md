@@ -5,14 +5,14 @@
 Personal installation source for macOS apps and CLI/MCP tools:
 
 - **Apps (Casks):** [Port Tools](https://github.com/Popcornnnnnnnn/port-tools) (`port-tools`), [WordTail](https://github.com/Popcornnnnnnnn/word-tail) (`wordtail`)
-- **CLI / MCP tools (Formulae):** [linkget](https://github.com/Popcornnnnnnnn/linkget), [feishu-grab](https://github.com/Popcornnnnnnnn/feishu-doc-grabber), [wechat-mcp](https://github.com/Popcornnnnnnnn/wechat-mcp)
+- **CLI / MCP tools (Formulae):** [linkget](https://github.com/Popcornnnnnnnn/linkget), [feishu-grab](https://github.com/Popcornnnnnnnn/feishu-doc-grabber), [chatvault-mcp](https://github.com/Popcornnnnnnnn/chatvault-mcp)
 
 ## Install with your AI agent
 
 Let **Claude Code, Codex, Cursor, or any coding agent** trust this tap, install whichever apps/tools you pick, and handle any post-install permissions or MCP wiring:
 
 ```text
-Inspect https://github.com/Popcornnnnnnnn/homebrew-tap, ask me which packages I want (`port-tools`, `wordtail`, `linkget`, `feishu-grab`, `wechat-mcp`), trust Popcornnnnnnnn/tap, install my selections via Homebrew, and run each tool's setup/doctor check.
+Inspect https://github.com/Popcornnnnnnnn/homebrew-tap, ask me which packages I want (`port-tools`, `wordtail`, `linkget`, `feishu-grab`, `chatvault-mcp`), trust Popcornnnnnnnn/tap, install my selections via Homebrew, and run each tool's setup/doctor check.
 ```
 
 <details>
@@ -53,14 +53,14 @@ feishu-grab
 
 macOS only. Homebrew installs Node.js, the manual page, shell completions, `feishu-grab`, `feishu-grab-mcp`, and `feishu-chrome`.
 
-### wechat-mcp
+### chatvault-mcp
 
 ```sh
-brew install Popcornnnnnnnn/tap/wechat-mcp
-wechat-mcp info
+brew install Popcornnnnnnnn/tap/chatvault-mcp
+chatvault-mcp info
 ```
 
-macOS only. Homebrew installs Python 3.12 and `wechat-mcp`.
+macOS only. Homebrew installs Python 3.12 and `chatvault-mcp`.
 
 ## Update
 
@@ -69,7 +69,7 @@ All three CLI tools support built-in daily update checks and one-command upgrade
 ```sh
 linkget upgrade
 feishu-grab upgrade
-wechat-mcp upgrade
+chatvault-mcp upgrade
 ```
 
 Or via Homebrew:
@@ -77,14 +77,14 @@ Or via Homebrew:
 ```sh
 brew update
 brew upgrade --cask port-tools wordtail
-brew upgrade linkget gallery-dl yt-dlp ffmpeg deno feishu-grab wechat-mcp
+brew upgrade linkget gallery-dl yt-dlp ffmpeg deno feishu-grab chatvault-mcp
 ```
 
 ## Remove
 
 ```sh
 brew uninstall --cask port-tools wordtail
-brew uninstall linkget feishu-grab wechat-mcp
+brew uninstall linkget feishu-grab chatvault-mcp
 ```
 
 For `linkget`: downloads, Photos items and local account data are retained. Photos originals may be referenced by your library; do not delete them just to uninstall. See [data retention and removal](https://github.com/Popcornnnnnnnn/linkget/blob/main/docs/INSTALL.md).

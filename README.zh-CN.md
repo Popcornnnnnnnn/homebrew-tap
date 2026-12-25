@@ -5,14 +5,14 @@
 面向 macOS 应用与 CLI/MCP 工具的个人 Homebrew 安装源：
 
 - **应用（Casks）：** [Port Tools](https://github.com/Popcornnnnnnnn/port-tools)（`port-tools`）、[WordTail](https://github.com/Popcornnnnnnnn/word-tail)（`wordtail`）
-- **CLI / MCP 工具（Formulae）：** [linkget](https://github.com/Popcornnnnnnnn/linkget)、[feishu-grab](https://github.com/Popcornnnnnnnn/feishu-doc-grabber)、[wechat-mcp](https://github.com/Popcornnnnnnnn/wechat-mcp)
+- **CLI / MCP 工具（Formulae）：** [linkget](https://github.com/Popcornnnnnnnn/linkget)、[feishu-grab](https://github.com/Popcornnnnnnnn/feishu-doc-grabber)、[chatvault-mcp](https://github.com/Popcornnnnnnnn/chatvault-mcp)
 
 ## 让 AI Agent 帮你安装
 
 直接把下面这段话发给 **Claude Code、Codex、Cursor 或任意编程 Agent**，让它帮你信任 Tap、按需安装软件并完成后续权限/MCP 配置：
 
 ```text
-查看 https://github.com/Popcornnnnnnnn/homebrew-tap，先问我想安装哪些软件（`port-tools`、`wordtail`、`linkget`、`feishu-grab`、`wechat-mcp`），信任 Popcornnnnnnnn/tap 并通过 Homebrew 安装我选中的项目，最后按各仓库说明完成检查验证。
+查看 https://github.com/Popcornnnnnnnn/homebrew-tap，先问我想安装哪些软件（`port-tools`、`wordtail`、`linkget`、`feishu-grab`、`chatvault-mcp`），信任 Popcornnnnnnnn/tap 并通过 Homebrew 安装我选中的项目，最后按各仓库说明完成检查验证。
 ```
 
 <details>
@@ -53,14 +53,14 @@ feishu-grab
 
 仅支持 macOS。Homebrew 会安装 Node.js、手册页、Shell 自动补全、`feishu-grab`、`feishu-grab-mcp` 与 `feishu-chrome`。
 
-### wechat-mcp
+### chatvault-mcp
 
 ```sh
-brew install Popcornnnnnnnn/tap/wechat-mcp
-wechat-mcp info
+brew install Popcornnnnnnnn/tap/chatvault-mcp
+chatvault-mcp info
 ```
 
-仅支持 macOS。Homebrew 会安装 Python 3.12 与 `wechat-mcp`。
+仅支持 macOS。Homebrew 会安装 Python 3.12 与 `chatvault-mcp`。
 
 ## 更新
 
@@ -69,7 +69,7 @@ wechat-mcp info
 ```sh
 linkget upgrade
 feishu-grab upgrade
-wechat-mcp upgrade
+chatvault-mcp upgrade
 ```
 
 或通过 Homebrew 更新：
@@ -77,14 +77,14 @@ wechat-mcp upgrade
 ```sh
 brew update
 brew upgrade --cask port-tools wordtail
-brew upgrade linkget gallery-dl yt-dlp ffmpeg deno feishu-grab wechat-mcp
+brew upgrade linkget gallery-dl yt-dlp ffmpeg deno feishu-grab chatvault-mcp
 ```
 
 ## 卸载
 
 ```sh
 brew uninstall --cask port-tools wordtail
-brew uninstall linkget feishu-grab wechat-mcp
+brew uninstall linkget feishu-grab chatvault-mcp
 ```
 
 关于 `linkget`：已下载文件、照片图库中的项目与本地账号数据都会保留。照片原件可能仍被图库引用，请勿仅为了卸载而直接删除它们。详见 [数据保留与卸载说明](https://github.com/Popcornnnnnnnn/linkget/blob/main/docs/INSTALL.md)。
