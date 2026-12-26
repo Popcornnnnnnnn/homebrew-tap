@@ -5,6 +5,13 @@ class ChatvaultMcp < Formula
   sha256 "6f91500a9916ac75b5a39edd0c21cbb0bb399098fdf8208f3e0facb0f6bfb750"
   license "GPL-3.0-or-later"
 
+  bottle do
+    root_url "https://ghcr.io/v2/popcornnnnnnnn/tap"
+    rebuild 1
+    manifest_sha256 "c6593bb840986a229903d02055a993c29bd51734cd9fcd6016c126ed8d184c5d"
+    sha256 arm64_sequoia: "396dd1f23f4e530fea9b67d752d359a953f47a1cc0fb898af781b274333fca73"
+  end
+
   depends_on :macos
   depends_on "python@3.12"
 
