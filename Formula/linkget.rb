@@ -1,9 +1,9 @@
 class Linkget < Formula
   desc "Save post photos, videos, audio, and articles to macOS Photos or a folder"
   homepage "https://github.com/Popcornnnnnnnn/linkget"
-  url "https://github.com/Popcornnnnnnnn/linkget/releases/download/v0.5.2/linkget-0.5.2.tar.gz"
-  version "0.5.2"
-  sha256 "b73f36185f23bba2a63dad1937dbd56c533e1049b8bd8092a06cc4ab2402e997"
+  url "https://github.com/Popcornnnnnnnn/linkget/releases/download/v0.5.3/linkget-0.5.3.tar.gz"
+  version "0.5.3"
+  sha256 "bcbc95e65ff1f1dbf1e620deb93620ac3e36211e2545ff2a37348473909da473"
   license "MIT"
 
   depends_on "cryptography"
@@ -17,12 +17,12 @@ class Linkget < Formula
 
   resource "linkget-pan" do
     on_arm do
-      url "https://github.com/Popcornnnnnnnn/linkget/releases/download/v0.5.2/linkget-pan-darwin-arm64.tar.gz"
-      sha256 "c8f9004c83058b293de21c2bd379869f07b39b0df06f535261f4603978ef06d4"
+      url "https://github.com/Popcornnnnnnnn/linkget/releases/download/v0.5.3/linkget-pan-darwin-arm64.tar.gz"
+      sha256 "2c24790740a0d178d18ee20eeb42ffbc3b1f6a35f4a8488455e77014cb5bbe7f"
     end
     on_intel do
-      url "https://github.com/Popcornnnnnnnn/linkget/releases/download/v0.5.2/linkget-pan-darwin-amd64.tar.gz"
-      sha256 "fc39f36b765acf444bee5ba8d99dfe4be6bc4766995ff8258096eaa3e2265d56"
+      url "https://github.com/Popcornnnnnnnn/linkget/releases/download/v0.5.3/linkget-pan-darwin-amd64.tar.gz"
+      sha256 "39ce1fb5f21c252b4bc7f68461d175d26023f5ac0e2af8b30ccfd3f88c5d2784"
     end
   end
 
@@ -46,7 +46,7 @@ class Linkget < Formula
   end
 
   test do
-    assert_match "0.5.2", shell_output("#{bin}/linkget --version")
+    assert_match "0.5.3", shell_output("#{bin}/linkget --version")
     assert_match "release", shell_output("#{bin}/linkget install-menubar --dest #{testpath}/apps --dry-run --json")
     system formula_opt_bin("python@3.14")/"python3.14", "-c", "import cryptography"
     assert_match "upgrade", shell_output("#{bin}/linkget upgrade --help")
