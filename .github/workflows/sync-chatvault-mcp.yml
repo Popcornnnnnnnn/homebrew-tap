@@ -39,11 +39,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/sync_chatvault.py check >> "$GITHUB_OUTPUT"
 
+  # The formula only builds a Python virtualenv. Testing it with Homebrew on Linux
+  # avoids waiting for scarce hosted macOS runners.
   test:
     needs: check
     if: needs.check.outputs.version != '' || github.event_name == 'pull_request'
-    runs-on: macos-15
-    timeout-minutes: 30
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     permissions:
       contents: read
     env:
@@ -52,6 +54,8 @@ jobs:
       SHA256: ${{ needs.check.outputs.sha256 }}
     steps:
       - uses: Homebrew/actions/setup-homebrew@61b401267256bb9c047d6d1481b176d5772a0ba7 # 2026.11.23.1
+        with:
+          brew-gh-api-token: ""
       - name: Apply candidate version
         if: needs.check.outputs.version != ''
         run: |
@@ -59,10 +63,12 @@ jobs:
           git diff
       - name: Install and test formula
         run: |
+          # Lift the macOS restriction in this disposable checkout only.
+          sed -i '/^  depends_on :macos$/d' Formula/chatvault-mcp.rb
           brew install --build-from-source --verbose Popcornnnnnnnn/tap/chatvault-mcp
           brew test --verbose Popcornnnnnnnn/tap/chatvault-mcp
           if [[ -n "$VERSION" ]]; then
-            chatvault-mcp --version | grep -F "$VERSION"
+            chatvault-mcp --version | grep -Fw "$VERSION"
           fi
 
   publish:
