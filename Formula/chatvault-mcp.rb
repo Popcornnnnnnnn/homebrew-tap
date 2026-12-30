@@ -1,8 +1,8 @@
 class ChatvaultMcp < Formula
   desc "On-device Desktop Chat 4.x MCP server with SQLCipher 4 decryption"
   homepage "https://github.com/Popcornnnnnnnn/chatvault-mcp"
-  url "https://github.com/Popcornnnnnnnn/chatvault-mcp/releases/download/v0.9.2/popcornnn_chatvault_mcp-0.9.2.tar.gz"
-  sha256 "6f91500a9916ac75b5a39edd0c21cbb0bb399098fdf8208f3e0facb0f6bfb750"
+  url "https://github.com/Popcornnnnnnnn/chatvault-mcp/releases/download/v0.13.0/popcornnn_chatvault_mcp-0.13.0.tar.gz"
+  sha256 "be03f70071dafe3f48ad86839497efc385cb0b1846ae40a682a3574cbfd17409"
   license "GPL-3.0-or-later"
 
   depends_on :macos
