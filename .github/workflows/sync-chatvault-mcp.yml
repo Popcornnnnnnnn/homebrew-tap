@@ -1,0 +1,96 @@
+name: Sync chatvault-mcp
+
+# Follows stable chatvault-mcp releases. Disable this workflow to hold a version.
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - Formula/chatvault-mcp.rb
+      - .github/scripts/sync_chatvault.py
+      - .github/workflows/sync-chatvault-mcp.yml
+
+permissions: {}
+
+concurrency:
+  group: sync-chatvault-mcp-${{ github.ref }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      sha256: ${{ steps.check.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Look for a newer release
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/sync_chatvault.py check >> "$GITHUB_OUTPUT"
+
+  # The formula only builds a Python virtualenv. Testing it with Homebrew on Linux
+  # avoids waiting for scarce hosted macOS runners.
+  test:
+    needs: check
+    if: needs.check.outputs.version != '' || github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      VERSION: ${{ needs.check.outputs.version }}
+      SHA256: ${{ needs.check.outputs.sha256 }}
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@61b401267256bb9c047d6d1481b176d5772a0ba7 # 2026.11.23.1
+        with:
+          brew-gh-api-token: ""
+      - name: Apply candidate version
+        if: needs.check.outputs.version != ''
+        run: |
+          python3 .github/scripts/sync_chatvault.py apply "$VERSION" "$SHA256"
+          git diff
+      - name: Install and test formula
+        run: |
+          # Lift the macOS restriction in this disposable checkout only.
+          sed -i '/^  depends_on :macos$/d' Formula/chatvault-mcp.rb
+          brew install --build-from-source --verbose Popcornnnnnnnn/tap/chatvault-mcp
+          brew test --verbose Popcornnnnnnnn/tap/chatvault-mcp
+          if [[ -n "$VERSION" ]]; then
+            chatvault-mcp --version | grep -Fw "$VERSION"
+          fi
+
+  publish:
+    needs: [check, test]
+    if: >-
+      needs.check.outputs.version != '' &&
+      github.event_name != 'pull_request' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+      SHA256: ${{ needs.check.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Commit tested formula
+        run: |
+          python3 .github/scripts/sync_chatvault.py apply "$VERSION" "$SHA256"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chatvault-mcp $VERSION" Formula/chatvault-mcp.rb
+          # A concurrent push to main fails here; the next scheduled run retries.
+          git push origin HEAD:main

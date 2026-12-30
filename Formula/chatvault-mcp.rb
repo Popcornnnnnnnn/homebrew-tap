@@ -34,8 +34,8 @@ class ChatvaultMcp < Formula
   end
 
   test do
-    assert_match "0.9.2", shell_output("#{bin}/chatvault-mcp --version")
-    assert_match "0.9.2", shell_output("#{bin}/popcornnn-chatvault-mcp --version")
+    assert_match version.to_s, shell_output("#{bin}/chatvault-mcp --version")
+    assert_match version.to_s, shell_output("#{bin}/popcornnn-chatvault-mcp --version")
     assert_match "daemon", shell_output("#{bin}/chatvault-mcp --help")
     assert_match "open-loops", shell_output("#{bin}/chatvault-mcp --help")
     assert_match "send-queue", shell_output("#{bin}/chatvault-mcp --help")

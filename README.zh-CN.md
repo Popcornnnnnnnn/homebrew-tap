@@ -60,7 +60,7 @@ brew install Popcornnnnnnnn/tap/chatvault-mcp
 chatvault-mcp info
 ```
 
-仅支持 macOS。Homebrew 会安装 Python 3.12 与 `chatvault-mcp`。
+仅支持 macOS。Homebrew 会安装 Python 3.12 与 `chatvault-mcp`。本安装源每三小时检查一次新版本，安装测试通过后自动更新。
 
 ## 更新
 
